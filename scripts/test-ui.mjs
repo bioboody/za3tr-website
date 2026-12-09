@@ -51,7 +51,7 @@ await import('../src/main.js');
 const dispatch = (selector, eventName, target = {}) => {
   const handler = getElement(selector).handlers.get(eventName);
   assert.equal(typeof handler, 'function', `Expected ${eventName} handler on ${selector}`);
-  handler({ target });
+  handler({ target, preventDefault() {} });
 };
 
 const addTarget = { closest: (selector) => selector === '[data-add]' ? { dataset: { add: 'snack-box' } } : null };
@@ -92,4 +92,19 @@ dispatch('#close-cart', 'click');
 assert.equal(getElement('#cart-overlay').hidden, true);
 assert.equal(document.body.classList.contains('cart-is-open'), false);
 
-console.log('PASS: browser-event harness verified add, quantity changes, removal, drawer controls and WhatsApp checkout URL.');
+// Product details are opened from the menu card and preserve the selected item details.
+getElement('#product-modal-overlay').hidden = true;
+const detailsTarget = { closest: (selector) => selector === '[data-details]' ? { dataset: { details: 'snack-box' } } : null };
+dispatch('#menu-grid', 'click', detailsTarget);
+assert.equal(getElement('#product-modal-overlay').hidden, false);
+assert.ok(getElement('#product-detail-content').innerHTML.includes('سناك بوكس'));
+dispatch('#close-product-modal', 'click');
+assert.equal(getElement('#product-modal-overlay').hidden, true);
+
+// Ten rapid clicks on the original logo reveal the login window, not the dashboard itself.
+getElement('#admin-overlay').hidden = true;
+for (let click = 0; click < 10; click += 1) dispatch('#brand-logo', 'click');
+assert.equal(getElement('#admin-overlay').hidden, false);
+assert.equal(getElement('#admin-panel-view').hidden, true);
+
+console.log('PASS: browser-event harness verified cart, WhatsApp, product details and 10-click admin entry.');

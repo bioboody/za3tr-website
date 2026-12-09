@@ -17,6 +17,8 @@ export function buildWhatsAppOrderMessage(lines, customer = {}) {
   );
 
   return [
+    'Hello ZA3TR, I would like to place an order through your website.',
+    '',
     'أهلاً زعتر 👋',
     'عايز أأكد الطلب ده:',
     ...rows,

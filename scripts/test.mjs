@@ -12,7 +12,12 @@ const categoryIds = new Set(categories.map((category) => category.id));
 for (const product of menuProducts) {
   assert.ok(Number.isFinite(product.price) && product.price > 0, `Invalid price for ${product.id}`);
   assert.ok(categoryIds.has(product.category), `Unknown category for ${product.id}`);
-  await access(resolve('images', product.image.replace(/^images\//, '')));
+  if (/^https:\/\//i.test(product.image)) {
+    assert.ok(product.image.includes('images.unsplash.com'), `Expected a licensed temporary image source for ${product.id}`);
+    assert.ok(product.imageAlt.includes('توضيحية'), `Temporary image must be clearly labelled for ${product.id}`);
+  } else {
+    await access(resolve('images', product.image.replace(/^images\//, '')));
+  }
 }
 for (const pending of pendingCategories) {
   assert.ok(categoryIds.has(pending), `Pending category ${pending} is missing from the categories list`);
@@ -28,6 +33,7 @@ const message = buildWhatsAppOrderMessage(sampleLines, {
   address: 'ميدان الساعة',
   notes: 'من غير شطة',
 });
+assert.ok(message.startsWith('Hello ZA3TR, I would like to place an order through your website.'), 'WhatsApp message must include the requested English greeting');
 assert.ok(message.includes('سناك بوكس'), 'WhatsApp message should contain the selected item');
 assert.ok(message.includes('٢٢٠ ج.م'), 'WhatsApp message should include the calculated subtotal');
 assert.ok(message.includes('العنوان: ميدان الساعة'), 'WhatsApp message should include optional customer details');

@@ -8,7 +8,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:title" content="زعتر | فعلاً لازم تغيّر" />
     <meta property="og:description" content="فرايد تشيكن وأكلات سورية من قلب ميدان الساعة في المنيا." />
-    <meta property="og:image" content="./images/hero-feast.png" />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1762631884776-e1a2e5cd6d8d?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" />
     <link rel="icon" type="image/webp" href="./images/za3tr-logo.webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,7 +27,7 @@
 
       <header class="site-header">
         <div class="header-inner">
-          <a href="#home" class="brand-logo" aria-label="زعتر - الرئيسية"><img src="./images/za3tr-logo.webp" alt="زعتر — فعلاً لازم تغيّر" /></a>
+          <a href="#home" class="brand-logo" id="brand-logo" aria-label="زعتر - الرئيسية"><img src="./images/za3tr-logo.webp" alt="زعتر — فعلاً لازم تغيّر" /></a>
           <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="فتح القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
           <nav class="main-nav" id="main-nav" aria-label="التنقل الرئيسي">
             <a href="#home" class="nav-active">الرئيسية</a>
@@ -56,8 +56,8 @@
             </div>
             <div class="hero-visual" data-reveal>
               <div class="hero-photo-frame">
-                <img class="hero-photo" src="./images/hero-feast.png" alt="تشكيلة دجاج مقرمش وبطاطس وساندوتش دجاج" fetchpriority="high" />
-                <div class="photo-stamp"><span>طازة</span><b>×</b><span>مقرمش</span></div>
+                <img class="hero-photo" src="https://images.unsplash.com/photo-1762631884776-e1a2e5cd6d8d?auto=format&amp;fit=crop&amp;w=1600&amp;q=82" alt="صورة توضيحية لدجاج مقرمش من Unsplash، وليست صورة طبق زعتر الأصلي" fetchpriority="high" />
+                <div class="photo-stamp"><span>صورة توضيحية</span><b>✦</b><span>لحين صور المطعم</span></div>
               </div>
               <div class="hero-caption"><span>ZA3TR / 01</span><span>CRUNCH INTO SOMETHING GOOD</span></div>
               <div class="leaf-ornament leaf-hero">❧</div>
@@ -79,7 +79,7 @@
             <div>
               <div class="section-eyebrow"><span></span> اختار اللي على مزاجك <span></span></div>
               <h2>منيو <em>زعتر</em></h2>
-              <p>كل اللي ظاهر هنا من المنيو المرفق. اختار صنفك وضيفه لطلبك.</p>
+              <p>كل اللي ظاهر هنا من المنيو المرفق. اختار صنفك وضيفه لطلبك. الصور الحالية توضيحية مؤقتة وليست صور أطباق زعتر الأصلية.</p>
             </div>
             <div class="menu-side-note"><span>THE MENU</span><b>01 — 09</b></div>
           </div>
@@ -91,13 +91,13 @@
           <div id="menu-grid" class="menu-grid" aria-live="polite"></div>
           <div id="pending-category" class="pending-category" hidden></div>
           <div id="empty-search" class="empty-search" hidden><span>⌕</span><h3>مش لاقيين الصنف ده</h3><p>جرّب اسم تاني أو اختار تصنيف مختلف.</p><button id="clear-search" type="button">امسح البحث</button></div>
-          <div class="menu-disclaimer"><span><i></i> الأسعار بالجنيه المصري</span><span>الأسعار المعروضة من صورة المنيو المرفقة، وقد تحتاج لتأكيد المطعم قبل الطلب.</span></div>
+          <div class="menu-disclaimer"><span><i></i> الأسعار بالجنيه المصري</span><span>الأسعار من صورة المنيو المرفقة وتحتاج تأكيد المطعم. كل الصور الحالية مؤقتة من Unsplash وليست صورًا فعلية لأطباق زعتر.</span></div>
         </section>
 
         <section class="signature-section" data-reveal>
           <div class="signature-image">
-            <img src="./images/shawarma-wrap.png" alt="راب دجاج مقطع مع خضروات وصوص" loading="lazy" />
-            <div class="signature-label">THE ZA3TR WAY <span>✳</span></div>
+            <img src="https://images.unsplash.com/photo-1760888548893-bc2f7e09e972?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt="صورة توضيحية لراب دجاج من Unsplash، وليست صورة طبق زعتر الأصلي" loading="lazy" />
+            <div class="signature-label">صورة توضيحية مؤقتة <span>✳</span></div>
           </div>
           <div class="signature-copy">
             <div class="section-eyebrow"><span></span> الاختلاف في التفاصيل <span></span></div>
@@ -199,6 +199,73 @@
         </aside>
       </div>
     </div>
+
+      <div class="product-modal-overlay" id="product-modal-overlay" hidden>
+        <section class="product-modal" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+          <button class="modal-close" id="close-product-modal" type="button" aria-label="إغلاق">×</button>
+          <div id="product-detail-content"></div>
+        </section>
+      </div>
+
+      <div class="admin-overlay" id="admin-overlay" hidden>
+        <section class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+          <div class="admin-heading">
+            <div><span class="admin-kicker">ZA3TR MANAGEMENT</span><h2 id="admin-title">إدارة <em>زعتر</em></h2><p>لوحة خاصة بإدارة المنيو والتقييمات.</p></div>
+            <button class="modal-close" id="close-admin-modal" type="button" aria-label="إغلاق">×</button>
+          </div>
+          <div class="admin-connection-note" id="admin-connection-note">لوحة الإدارة تحتاج إعداد Supabase أولًا. لن يتم حفظ التغييرات في هذا المتصفح فقط.</div>
+          <div id="admin-reset-view" hidden>
+            <form id="admin-reset-form" class="admin-login-form">
+              <label>كلمة المرور الجديدة<input id="admin-new-password" type="password" autocomplete="new-password" minlength="8" required placeholder="٨ أحرف على الأقل" /></label>
+              <label>تأكيد كلمة المرور<input id="admin-confirm-password" type="password" autocomplete="new-password" minlength="8" required placeholder="أعد كتابة كلمة المرور" /></label>
+              <button class="button-primary" type="submit">حفظ كلمة المرور الجديدة</button>
+              <p id="admin-reset-message" class="admin-message" role="status"></p>
+            </form>
+          </div>
+          <div id="admin-login-view">
+            <form id="admin-login-form" class="admin-login-form">
+              <label>البريد الإلكتروني<input id="admin-email" type="email" autocomplete="username" required placeholder="admin@example.com" /></label>
+              <label>كلمة المرور<input id="admin-password" type="password" autocomplete="current-password" required placeholder="كلمة المرور" /></label>
+              <button class="button-primary" type="submit">تسجيل الدخول</button>
+              <button class="admin-text-button" id="admin-forgot-password" type="button">نسيت كلمة المرور؟</button>
+              <p id="admin-login-message" class="admin-message" role="status"></p>
+            </form>
+          </div>
+          <div id="admin-panel-view" hidden>
+            <div class="admin-toolbar"><span id="admin-user-label">مسؤول المطعم</span><button id="admin-logout" class="admin-text-button" type="button">تسجيل الخروج</button></div>
+            <div class="admin-grid">
+              <section class="admin-card">
+                <h3 id="admin-product-form-title">إضافة صنف جديد</h3>
+                <form id="admin-product-form" class="admin-form">
+                  <input id="admin-product-id" type="hidden" />
+                  <label>اسم الصنف<input id="admin-name" required maxlength="120" /></label>
+                  <div class="admin-form-row"><label>السعر بالجنيه<input id="admin-price" type="number" min="1" step="1" required /></label><label>التصنيف<select id="admin-category" required></select></label></div>
+                  <label>الوصف<textarea id="admin-description" rows="2" maxlength="600"></textarea></label>
+                  <label>المكونات (اختياري)<textarea id="admin-ingredients" rows="2" maxlength="600"></textarea></label>
+                  <label>صورة الصنف<input id="admin-image-file" type="file" accept="image/jpeg,image/png,image/webp" /></label>
+                  <div class="admin-checks"><label><input id="admin-available" type="checkbox" checked /> متاح للطلب</label><label><input id="admin-published" type="checkbox" checked /> ظاهر في المنيو</label></div>
+                  <div class="admin-form-actions"><button class="button-primary" type="submit">حفظ الصنف</button><button class="admin-secondary-button" id="admin-cancel-edit" type="button">إلغاء التعديل</button></div>
+                  <p id="admin-product-message" class="admin-message" role="status"></p>
+                </form>
+              </section>
+              <section class="admin-card"><h3>الأصناف الحالية</h3><div class="admin-item-list" id="admin-item-list"></div></section>
+              <section class="admin-card">
+                <h3>إدارة التصنيفات</h3>
+                <form id="admin-category-form" class="admin-form">
+                  <label>معرّف التصنيف (إنجليزي)<input id="admin-category-id" required pattern="[a-z0-9-]+" /></label>
+                  <label>اسم التصنيف<input id="admin-category-label" required maxlength="80" /></label>
+                  <label class="admin-inline-check"><input id="admin-category-pending" type="checkbox" /> تصنيف قيد التجهيز</label>
+                  <button class="button-primary" type="submit">حفظ التصنيف</button>
+                  <p id="admin-category-message" class="admin-message" role="status"></p>
+                </form>
+                <div class="admin-item-list" id="admin-category-list"></div>
+              </section>
+              <section class="admin-card"><h3>مراجعة تقييمات العملاء</h3><div class="admin-review-list" id="admin-review-list"></div></section>
+            </div>
+          </div>
+        </section>
+      </div>
+
     <script type="module" src="./src/main.js"></script>
   </body>
 </html>
